@@ -43,24 +43,19 @@ const descripcion = descripcionIngresada === "" ? null : descripcionIngresada;
     console.log("1. Facil (*)");
     console.log("2. Media (**)");
     console.log("3. Dificil (***)");
-    console.log("Presione ENTER para seleccionar Facil.");
 
-    let dificultad = 1;
+    let dificultad = 0;
     let opcionDificultad = "";
 
-    while (opcionDificultad !== "1" && opcionDificultad !== "2" && opcionDificultad !== "3" && opcionDificultad !== "") 
-        {
-        opcionDificultad = rl.question("Opcion: ");
+    while (opcionDificultad !== "1" && opcionDificultad !== "2" && opcionDificultad !== "3") {
+     opcionDificultad = rl.question("Opcion: ");
 
-        if (opcionDificultad !== "1" && opcionDificultad !== "2" && opcionDificultad !== "3" && opcionDificultad !== "")  
-            {
-            console.log("Seleccione una dificultad valida.");
-        }
+        if (opcionDificultad !== "1" && opcionDificultad !== "2" && opcionDificultad !== "3") {
+       console.log("Seleccione una dificultad valida.");
+    }
     }
 
-    if (opcionDificultad !== "") {
-        dificultad = Number(opcionDificultad);
-    }
+    dificultad = Number(opcionDificultad);
 
     // VENCIMIENTO
     console.log("Ingrese la fecha de vencimiento (DD/MM/AAAA).");

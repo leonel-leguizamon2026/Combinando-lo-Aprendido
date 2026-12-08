@@ -2,7 +2,7 @@
 import rl from "readline-sync";
 import { Tarea } from "./Tarea.js";
 import { CrearTarea } from "./CrearTarea.js";
-import {MostrarTareas, BuscarTarea, OrdenarTareas, OrdenarPorCreacion} from "./FuncionesTareas.js";
+import { MostrarTareas, BuscarTarea, OrdenarTareas, OrdenarPorCreacion } from "./FuncionesTareas.js";
 import { CargarTareas, GuardarTareas } from "./Persistencia.js";
 import { MenuConsultas } from "./Consultas.js";
 import { EliminarTarea } from "./Eliminar.js";
@@ -16,7 +16,6 @@ let tareas: Tarea[] = CargarTareas();
 let opcion = "";
 
 while (opcion !== "0") {
-
     console.log("      MENU PRINCIPAL");
     console.log("1. Ver mis tareas");
     console.log("2. Buscar una tarea");
@@ -24,6 +23,7 @@ while (opcion !== "0") {
     console.log("4. Ordenar tareas");
     console.log("5. Consultas y estadisticas");
     console.log("6. Eliminar una tarea");
+    console.log("7. Actualizar archivo JSON");
     console.log("0. Salir");
 
     opcion = rl.question("Seleccione una opcion: ");
@@ -32,7 +32,6 @@ while (opcion !== "0") {
 
         // VER TAREAS
         case "1": {
-
             console.log("      VER MIS TAREAS");
             console.log("1. Todas");
             console.log("2. Pendientes");
@@ -44,7 +43,6 @@ while (opcion !== "0") {
             const opcionEstado = rl.question("Seleccione una opcion: ");
 
             let estado = "";
-
             switch (opcionEstado) {
                 case "1":
                     estado = "Todas";
@@ -65,7 +63,6 @@ while (opcion !== "0") {
                 case "5":
                     estado = "Cancelada";
                     break;
-
                 case "0":
                     break;
 
@@ -79,10 +76,8 @@ while (opcion !== "0") {
 
                 MostrarTareas(tareasOrdenadas, estado);
 
-                // Se guardan posibles modificaciones realizadas
-                GuardarTareas(tareas);
+                
             }
-
             break;
         }
 
@@ -91,8 +86,7 @@ while (opcion !== "0") {
 
             BuscarTarea(tareas);
 
-            // Se guardan posibles modificaciones realizadas
-            GuardarTareas(tareas);
+            
 
             break;
 
@@ -103,22 +97,20 @@ while (opcion !== "0") {
 
             tareas.push(nuevaTarea);
 
-            GuardarTareas(tareas);
+           
 
             break;
         }
 
         // ORDENAR TAREAS
         case "4": {
-
             const tareasOrdenadas = OrdenarTareas(tareas);
 
             console.log("    TAREAS ORDENADAS ");
 
             MostrarTareas(tareasOrdenadas, "Todas");
 
-            // Se guardan posibles modificaciones realizadas
-            GuardarTareas(tareas);
+           
 
             break;
         }
@@ -134,13 +126,20 @@ while (opcion !== "0") {
         case "6": {
 
             const cantidadAnterior = tareas.length;
-
             tareas = EliminarTarea(tareas);
 
-            // Se guarda solamente si se eliminó una tarea
-            if (tareas.length < cantidadAnterior) {
-                GuardarTareas(tareas);
-            }
+           
+            
+
+            break;
+        }
+
+        // ACTUALIZAR ARCHIVO JSON
+        case "7": {
+
+            GuardarTareas(tareas);
+
+            console.log("Archivo JSON actualizado correctamente.");
 
             break;
         }
@@ -148,8 +147,8 @@ while (opcion !== "0") {
         // SALIR
         case "0":
 
-            console.log("Las tareas quedaron guardadas correctamente.");
-            console.log("¡Hasta la proxima!");
+            console.log("SALIENDO");
+            
 
             break;
 
