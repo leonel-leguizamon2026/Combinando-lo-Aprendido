@@ -18,10 +18,8 @@ export function EliminarTarea(tareas: Tarea[]): Tarea[] {
     console.log("========== ELIMINAR TAREA ==========");
 
     // Se muestran las tareas disponibles
-    tareas.forEach((tarea, indice) => {
-        console.log(
-            `[${indice + 1}] ${tarea.nombre} - ID: ${tarea.id}`
-        );
+    tareas.forEach((tarea, indice) => { console.log(
+         `[${indice + 1}] ${tarea.nombre} - ID: ${tarea.id}` );
     });
 
     console.log("[0] Volver");
@@ -35,11 +33,8 @@ export function EliminarTarea(tareas: Tarea[]): Tarea[] {
     const indice = Number(opcion);
 
     // Se verifica que la opción sea válida
-    if (
-        !Number.isInteger(indice) ||
-        indice < 1 ||
-        indice > tareas.length
-    ) {
+    //isInteger() es un método que determina si el valor pasado es un número entero. Devuelve true si el valor es un número entero, de lo contrario devuelve false.
+    if (!Number.isInteger(indice) || indice < 1 || indice > tareas.length) {
         console.log("Opcion invalida.");
         return tareas;
     }
@@ -47,7 +42,7 @@ export function EliminarTarea(tareas: Tarea[]): Tarea[] {
     const tareaSeleccionada = tareas[indice - 1];
 
     // Se solicita confirmación antes de eliminar
-    console.log(`¿Esta seguro de que desea eliminar "${tareaSeleccionada.nombre}"?`);
+    console.log(`¿Esta seguro de que desea eliminar " ${tareaSeleccionada.nombre}"?`);
     const confirmacion = rl.question("Ingrese S para confirmar o cualquier otra tecla para cancelar: ");
 
     if (confirmacion.trim().toLowerCase() !== "s") {
@@ -56,9 +51,7 @@ export function EliminarTarea(tareas: Tarea[]): Tarea[] {
     }
 
     // Se crea un nuevo array sin la tarea seleccionada
-    const tareasActualizadas = tareas.filter(
-        tarea => tarea.id !== tareaSeleccionada.id
-    );
+    const tareasActualizadas = tareas.filter(tarea => tarea.id !== tareaSeleccionada.id);
 
     console.log("La tarea se elimino correctamente.");
 

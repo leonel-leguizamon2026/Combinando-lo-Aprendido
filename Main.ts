@@ -32,14 +32,15 @@ while (opcion !== "0") {
 
         // VER TAREAS
         case "1": {
-            console.log("      VER MIS TAREAS");
+            console.log("              ");
+            console.log("VER MIS TAREAS");
             console.log("1. Todas");
             console.log("2. Pendientes");
             console.log("3. En curso");
             console.log("4. Terminadas");
             console.log("5. Canceladas");
             console.log("0. Volver");
-
+             console.log("              ");
             const opcionEstado = rl.question("Seleccione una opcion: ");
 
             let estado = "";
@@ -75,72 +76,59 @@ while (opcion !== "0") {
                 const tareasOrdenadas = OrdenarPorCreacion(tareas);
 
                 MostrarTareas(tareasOrdenadas, estado);
-
-                
+                console.log("              ");
             }
             break;
         }
 
         // BUSCAR TAREA
-        case "2":
+        case "2":{
 
             BuscarTarea(tareas);
-
-            
-
             break;
+        }
+
 
         // AGREGAR TAREA
         case "3": {
 
             const nuevaTarea = CrearTarea();
-
             tareas.push(nuevaTarea);
-
-           
-
             break;
         }
 
         // ORDENAR TAREAS
         case "4": {
+
             const tareasOrdenadas = OrdenarTareas(tareas);
-
-            console.log("    TAREAS ORDENADAS ");
-
+            console.log("TAREAS ORDENADAS: ");
             MostrarTareas(tareasOrdenadas, "Todas");
-
-           
-
             break;
         }
 
         // CONSULTAS Y ESTADISTICAS
-        case "5":
+        case "5":{
 
             MenuConsultas(tareas);
-
             break;
+        }
+
 
         // ELIMINAR TAREA
         case "6": {
 
             const cantidadAnterior = tareas.length;
             tareas = EliminarTarea(tareas);
-
-           
-            
-
+            console.log(`Tarea eliminada. Cantidad de tareas: ${tareas.length}`);
             break;
         }
+
 
         // ACTUALIZAR ARCHIVO JSON
         case "7": {
 
             GuardarTareas(tareas);
-
             console.log("Archivo JSON actualizado correctamente.");
-
             break;
         }
 

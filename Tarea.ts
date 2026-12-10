@@ -16,6 +16,7 @@ export class Tarea {
 
     // CONSTRUCTOR
     /** 
+     * Crea una nueva instancia de Tarea
     * @param {string} id - Identificador único de la tarea
     * @param {string} nombre - Nombre de la tarea
     * @param {string | null} descripcion - Descripción de la tarea
@@ -82,8 +83,11 @@ export class Tarea {
         this.#ultimaModificacion = new Date();
     }
 
-    // EDITAR NOMBRE
+    
     /** 
+    * EDITAR NOMBRE:
+    * Permite editar el nombre de la tarea 
+    * y verifica que cumpla con las condiciones de longitud.
     * @param {string} nuevoNombre - Nuevo nombre de la tarea
     * @returns {boolean} - Retorna true si el nombre fue editado correctamente, false en caso contrario
     */
@@ -101,8 +105,11 @@ export class Tarea {
         return true;
     }
 
-    // EDITAR DESCRIPCION
+    
     /** 
+    * EDITAR DESCRIPCION:
+    * Permite editar la descripción de la tarea 
+    * y verifica que cumpla con las condiciones de longitud.
     * @param {string | null} nuevaDescripcion - Nueva descripción de la tarea
     * @returns {boolean} - Retorna true si la descripción fue editada correctamente, false en caso contrario
     */
@@ -117,8 +124,11 @@ export class Tarea {
         return true;
     }
 
-    // EDITAR ESTADO
+   
     /** 
+    * EDITAR ESTADO:
+    * Permite editar el estado de la tarea 
+    * y verifica que el estado sea válido.
     * @param {string} nuevoEstado - Nuevo estado de la tarea (Pendiente, En curso, Terminada, Cancelada)
     * @returns {boolean} - Retorna true si el estado fue editado correctamente, false en caso contrario
     */
@@ -138,8 +148,11 @@ export class Tarea {
         return true;
     }
 
-    // EDITAR DIFICULTAD
+
     /** 
+    * EDITAR DIFICULTAD:
+    * Permite editar la dificultad de la tarea 
+    * y verifica que la dificultad sea válida.
     * @param {number} nuevaDificultad - Nueva dificultad de la tarea (1, 2, o 3)
     * @returns {boolean} - Retorna true si la dificultad fue editada correctamente, false en caso contrario
     */
@@ -155,8 +168,11 @@ export class Tarea {
         return true;
     }
 
-    // EDITAR VENCIMIENTO
+    
     /** 
+    * EDITAR VENCIMIENTO:
+    * Permite editar el vencimiento de la tarea 
+    * y verifica que la fecha sea válida.
     * @param {Date | null} nuevoVencimiento - Nuevo vencimiento de la tarea
     * @returns {boolean} - Retorna true si el vencimiento fue editado correctamente, false en caso contrario
     */

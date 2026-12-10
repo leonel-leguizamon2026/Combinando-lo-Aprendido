@@ -8,7 +8,7 @@ import { Tarea } from "./Tarea.js";
                 */
 
 /**                 
-* FILTRA POR ESTADO
+* FILTRAR POR ESTADO
 * @param {Tarea[]} tareas - Array de tareas a filtrar
 * @param {string} estado - Estado por el cual filtrar las tareas
 * @returns {Tarea[]} - Array de tareas filtradas por el estado especificado
@@ -17,8 +17,11 @@ import { Tarea } from "./Tarea.js";
 export function FiltrarPorEstado(tareas: Tarea[], estado: string): Tarea[] {
     return estado === "Todas" ? [...tareas] : tareas.filter(tarea => tarea.estado === estado);
 }
+
 /** 
-* BUSCA COINCIDENCIAS EN EL NOMBRE
+* BUSCAR COINCIDENCIAS EN EL NOMBRE:
+* Recibe un array de tareas y un texto de búsqueda,
+* y devuelve un nuevo array con las tareas cuyo nombre contiene el texto de búsqueda 
 * @param {Tarea[]} tareas - Array de tareas a buscar
 * @param {string} busqueda - Texto a buscar en el nombre de las tareas
 * @returns {Tarea[]} - Array de tareas que contienen el texto de búsqueda en su nombre
@@ -35,7 +38,8 @@ export function BuscarCoincidencias(tareas: Tarea[], busqueda: string): Tarea[] 
     );
 }
 /** 
-* ORDENA POR NOMBRE
+* ORDENAR POR NOMBRE:
+* Recibe un array de tareas y lo devuelve ordenado por nombre
 * @param {Tarea[]} tareas - Array de tareas a ordenar
 * @returns {Tarea[]} - Array de tareas ordenadas por nombre
 */
@@ -47,7 +51,8 @@ export function OrdenarPorNombre(tareas: Tarea[]): Tarea[] {
 }
 
 /** 
-* ORDENA POR VENCIMIENTO
+* ORDENAR POR VENCIMIENTO:
+* Recibe un array de tareas y lo devuelve ordenado por fecha de vencimiento
 * @param {Tarea[]} tareas - Array de tareas a ordenar
 * @returns {Tarea[]} - Array de tareas ordenadas por fecha de vencimiento
 */
@@ -65,7 +70,8 @@ export function OrdenarPorVencimiento(tareas: Tarea[]): Tarea[] {
 }
 
 /** 
-* ORDENA POR FECHA DE CREACION
+* ORDENAR POR FECHA DE CREACION:
+* Recibe un array de tareas y lo devuelve ordenado por fecha de creacion
 * @param {Tarea[]} tareas - Array de tareas a ordenar
 * @returns {Tarea[]} - Array de tareas ordenadas por fecha de creacion
 */
@@ -74,19 +80,20 @@ export function OrdenarPorCreacion(tareas: Tarea[]): Tarea[] {
 }
 
 /** 
-* ORDENA POR DIFICULTAD
+* ORDENAR POR DIFICULTAD:
+* Recibe un array de tareas y lo devuelve ordenado por dificultad
 * @param {Tarea[]} tareas - Array de tareas a ordenar
 * @returns {Tarea[]} - Array de tareas ordenadas por dificultad
 */
 
 export function OrdenarPorDificultad(tareas: Tarea[]): Tarea[] {
-    return [...tareas].sort((a, b) =>
-        a.dificultad - b.dificultad
-    );
+    return [...tareas].sort((a, b) => a.dificultad - b.dificultad);
 }
 
 /** 
-* FUNCION DEL MENU
+* FUNCION DEL MENU:
+* Despliega un menu el cual permite ordenar las tareas
+* segun el criterio seleccionado por el usuario
 * @param {Tarea[]} tareas - Array de tareas a ordenar
 * @param {string} criterio - Criterio de ordenamiento seleccionado por el usuario
 * @returns {Tarea[]} - Array de tareas ordenadas segun el criterio especificado
@@ -116,12 +123,13 @@ export function OrdenarPorCriterio(tareas: Tarea[], criterio: string): Tarea[] {
                 */
 
 /** 
-* MUESTRA LOS DETALLES DE UNA TAREA
+* MUESTRAR LOS DETALLES DE UNA TAREA:
+* Recibe una tarea y despliega sus detalles en la consola(console.log()).
 * @param {Tarea} tarea - La tarea de la cual mostrar detalles
 * @returns {void}
 */
 export function MostrarDetalles(tarea: Tarea): void {
-    console.log("       DETALLES DE LA TAREA       ");
+    console.log("DETALLES DE LA TAREA:");
     console.log("ID: ", tarea.id);
     console.log("NOMBRE: ", tarea.nombre);
     console.log("DESCRIPCION: ",tarea.descripcion ?? "No hay descripcion");
@@ -140,12 +148,15 @@ export function MostrarDetalles(tarea: Tarea): void {
 }
 
 /** 
-* BUSCA UNA TAREA POR NOMBRE Y MUESTRA SUS DETALLES
+* BUSCA TAREA:
+* Permite al usuario buscar una tarea por su nombre y ver sus detalles.
 * @param {Tarea[]} tareas - Array de tareas a buscar
 * @returns {void}
 */
 
 export function BuscarTarea(tareas: Tarea[]): void {
+    
+    //Verifica si hay tareas 
     if (tareas.length === 0) {
         console.log("NO HAY TAREAS");
         return;
@@ -223,13 +234,14 @@ export function MostrarTareas(tareas: Tarea[], estado: string): void {
 }
 
 /**
- * EDITA UNA TAREA EXISTENTE
- * Utiliza los métodos de la clase Tarea.
+ * EDITAR UNA TAREA EXISTENTE:
+ * Utiliza los métodos de la clase Tarea
+ * ( EditarNombre, EditarDescripcion, etc.).
  * @param {Tarea} tarea - La tarea a editar
  * @returns {void}
  */
 export function EditarTarea(tarea: Tarea): void {
-    console.log("========== EDITAR TAREA ==========");
+    console.log("EDITAR TAREA: ");
     console.log("Presione ENTER para mantener el valor actual.");
 
     // NOMBRE
@@ -364,7 +376,7 @@ export function EditarTarea(tarea: Tarea): void {
  */
 
 export function OrdenarTareas(tareas: Tarea[]): Tarea[] {
-    console.log("========== ORDENAR TAREAS ==========");
+    console.log("ORDENAR TAREAS: ");
     console.log("1. Por nombre");
     console.log("2. Por vencimiento");
     console.log("3. Por fecha de creacion");

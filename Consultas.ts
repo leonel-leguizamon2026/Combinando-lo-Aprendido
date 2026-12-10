@@ -12,6 +12,7 @@ import { Tarea } from "./Tarea.js";
  * @param {number} total - Total de tareas
  * @returns {number} Porcentaje calculado
  */
+
 export function CalcularPorcentaje(cantidad: number, total: number): number {
     return total === 0 ? 0 : (cantidad / total) * 100;
 }
@@ -23,11 +24,8 @@ export function CalcularPorcentaje(cantidad: number, total: number): number {
  * @returns {Tarea[]} Tareas de alta prioridad
  */
 export function ObtenerTareasPrioritarias(tareas: Tarea[]): Tarea[] {
-    return tareas.filter(tarea =>
-        tarea.dificultad === 3 &&
-        tarea.estado !== "Terminada" &&
-        tarea.estado !== "Cancelada"
-    );
+    return tareas.filter(tarea => tarea.dificultad === 3 && tarea.estado !== "Terminada" &&
+        tarea.estado !== "Cancelada");
 }
 
 /**
@@ -43,11 +41,7 @@ export function ObtenerTareasVencidas(tareas: Tarea[]): Tarea[] {
     return tareas.filter(tarea => {
         const vencimiento = tarea.vencimiento;
 
-        if (
-            vencimiento === null ||
-            tarea.estado === "Terminada" ||
-            tarea.estado === "Cancelada"
-        ) {
+        if (vencimiento === null || tarea.estado === "Terminada" || tarea.estado === "Cancelada") {
             return false;
         }
 
@@ -65,10 +59,7 @@ export function ObtenerTareasVencidas(tareas: Tarea[]): Tarea[] {
 function ObtenerPalabras(tarea: Tarea): string[] {
     const texto = `${tarea.nombre} ${tarea.descripcion ?? ""}`;
 
-    return texto
-        .toLowerCase()
-        .split(/\W+/)
-        .filter(palabra => palabra.length > 2);
+    return texto.toLowerCase().split(/\W+/).filter(palabra => palabra.length > 2);
 }
 
 /**
@@ -78,10 +69,7 @@ function ObtenerPalabras(tarea: Tarea): string[] {
  * @param {Tarea} tareaBase - Tarea utilizada como referencia
  * @returns {Tarea[]} Tareas relacionadas
  */
-export function ObtenerTareasRelacionadas(
-    tareas: Tarea[],
-    tareaBase: Tarea
-): Tarea[] {
+export function ObtenerTareasRelacionadas(tareas: Tarea[],tareaBase: Tarea): Tarea[] {
 
     const palabrasBase = ObtenerPalabras(tareaBase);
 
@@ -211,11 +199,7 @@ function SeleccionarTarea(tareas: Tarea[]): Tarea | null {
 
     const indice = Number(opcion);
 
-    if (
-        !Number.isInteger(indice) ||
-        indice < 1 ||
-        indice > tareas.length
-    ) {
+    if (!Number.isInteger(indice) || indice < 1 || indice > tareas.length) {
         console.log("Opcion invalida.");
         return null;
     }

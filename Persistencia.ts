@@ -17,7 +17,12 @@ interface TareaJSON {
     vencimiento: string | null;
 }
 
-// GUARDA LAS TAREAS EN EL ARCHIVO JSON
+/** 
+* GUARDA LAS TAREAS EN EL ARCHIVO JSON
+* @param {Tarea[]} tareas - Array de tareas a guardar
+* @returns {void} - No retorna nada, solo guarda las tareas en el archivo
+*/
+
 export function GuardarTareas(tareas: Tarea[]): void {
 
     // Se convierten las tareas en objetos compatibles con JSON
@@ -29,9 +34,7 @@ export function GuardarTareas(tareas: Tarea[]): void {
         dificultad: tarea.dificultad,
         creacion: tarea.creacion.toISOString(),
         ultimaModificacion: tarea.ultimaModificacion.toISOString(),
-        vencimiento: tarea.vencimiento
-            ? tarea.vencimiento.toISOString()
-            : null
+        vencimiento: tarea.vencimiento ? tarea.vencimiento.toISOString(): null
     }));
 
     // Se convierte el array en texto JSON
