@@ -1,9 +1,10 @@
 
 import rl from "readline-sync";
 import { randomUUID } from "node:crypto";
-import { Tarea } from "./Tarea.js";
+import { Tarea } from "../models/Tarea.js";
 
 /**
+ * CREAR TAREA:
  * Solicita los datos necesarios y crea una nueva tarea.
  * @param {void}
  * @returns {Tarea} Una nueva instancia de Tarea.

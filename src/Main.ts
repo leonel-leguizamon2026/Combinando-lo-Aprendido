@@ -1,11 +1,11 @@
 
 import rl from "readline-sync";
-import { Tarea } from "./Tarea.js";
-import { CrearTarea } from "./CrearTarea.js";
-import { MostrarTareas, BuscarTarea, OrdenarTareas, OrdenarPorCreacion } from "./FuncionesTareas.js";
-import { CargarTareas, GuardarTareas } from "./Persistencia.js";
-import { MenuConsultas } from "./Consultas.js";
-import { EliminarTarea } from "./Eliminar.js";
+import { Tarea } from "./models/Tarea.js";
+import { CrearTarea } from "./ui/CrearTarea.js";
+import { MostrarTareas, BuscarTarea, OrdenarTareas, OrdenarPorCreacion } from "./services/FuncionesTareas.js";
+import { CargarTareas, GuardarTareas } from "./services/Persistencia.js";
+import { MenuConsultas } from "./services/Consultas.js";
+import { EliminarTarea } from "./ui/Eliminar.js";
 
 // CARGAR LAS TAREAS GUARDADAS
 let tareas: Tarea[] = CargarTareas();

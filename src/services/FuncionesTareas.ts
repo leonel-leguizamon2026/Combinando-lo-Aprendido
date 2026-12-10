@@ -1,7 +1,7 @@
 
 
 import rl from "readline-sync";
-import { Tarea } from "./Tarea.js";
+import { Tarea } from "../models/Tarea.js";
 
                 /*
                 * FUNCIONES PURAS

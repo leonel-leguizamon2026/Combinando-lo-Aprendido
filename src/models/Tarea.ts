@@ -14,9 +14,10 @@ export class Tarea {
     #ultimaModificacion: Date;
     #vencimiento: Date | null;
 
-    // CONSTRUCTOR
+    
     /** 
-     * Crea una nueva instancia de Tarea
+    *CONSTRUCTOR:
+    * Crea una nueva instancia de Tarea
     * @param {string} id - Identificador único de la tarea
     * @param {string} nombre - Nombre de la tarea
     * @param {string | null} descripcion - Descripción de la tarea
@@ -26,6 +27,7 @@ export class Tarea {
     * @param {Date} ultimaModificacion - Fecha de la última modificación de la tarea
     * @param {Date | null} vencimiento - Fecha de vencimiento de la tarea
     */
+
     constructor(id: string, nombre: string, descripcion: string | null, estado: string,
         dificultad: number,creacion: Date, ultimaModificacion: Date,vencimiento: Date | null) {
         this.#id = id;
@@ -77,8 +79,6 @@ export class Tarea {
 
     // ACTUALIZAR FECHA DE MODIFICACION
     // Se reutiliza en los distintos métodos de edición
-
-   
     #actualizarModificacion(): void {
         this.#ultimaModificacion = new Date();
     }

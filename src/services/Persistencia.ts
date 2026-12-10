@@ -1,9 +1,9 @@
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { Tarea } from "./Tarea.js";
+import { Tarea } from "../models/Tarea.js";
 
 // RUTA DEL ARCHIVO JSON
-const rutaArchivo = "./tasks.json";
+const rutaArchivo = "./data/tasks.json";
 
 // ESTRUCTURA DE UNA TAREA GUARDADA EN JSON
 interface TareaJSON {
