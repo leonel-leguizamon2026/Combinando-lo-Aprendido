@@ -30,25 +30,28 @@ export function ObtenerTareasPrioritarias(tareas: Tarea[]): Tarea[] {
 }
 
 /**
- * OBTIENE LAS TAREAS VENCIDAS
- * No incluye tareas terminadas ni canceladas.
- * @param {Tarea[]} tareas - Array de tareas
- * @returns {Tarea[]} Tareas vencidas
+ * OBTIENE LAS TAREAS VENCIDAS:
+ * Devuelve las tareas cuya fecha de vencimiento es anterior
+ * a la fecha indicada, excluyendo las terminadas y canceladas.
+ * @param {Tarea[]} tareas - Lista de tareas.
+ * @param {Date} hoy - Fecha utilizada para determinar los vencimientos.
+ * @returns {Tarea[]} Lista de tareas vencidas.
  */
-export function ObtenerTareasVencidas(tareas: Tarea[]): Tarea[] {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
+export function ObtenerTareasVencidas(tareas: Tarea[],hoy: Date): Tarea[] {
+
+    const fechaActual = new Date(hoy);
+    fechaActual.setHours(0, 0, 0, 0);
 
     return tareas.filter(tarea => {
         const vencimiento = tarea.vencimiento;
 
-        if (vencimiento === null || tarea.estado === "Terminada" || tarea.estado === "Cancelada") {
+        if (vencimiento === null || tarea.estado === "Terminada" ||tarea.estado === "Cancelada") {
             return false;
         }
 
         vencimiento.setHours(0, 0, 0, 0);
 
-        return vencimiento.getTime() < hoy.getTime();
+        return vencimiento.getTime() < fechaActual.getTime();
     });
 }
 
@@ -250,7 +253,7 @@ export function MenuConsultas(tareas: Tarea[]): void {
 
             case "4":
                 console.log(" TAREAS VENCIDAS ");
-                MostrarConsulta(ObtenerTareasVencidas(tareas));
+                MostrarConsulta(ObtenerTareasVencidas(tareas, new Date()));
                 break;
 
             case "0":

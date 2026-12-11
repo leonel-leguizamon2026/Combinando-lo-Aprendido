@@ -1,3 +1,12 @@
+export type EstadoTarea =
+    | "Pendiente"
+    | "En curso"
+    | "Terminada"
+    | "Cancelada";
+
+export type DificultadTarea = 1 | 2 | 3;
+
+
 
 /**  
  * Representa una Tarea generica
@@ -8,8 +17,8 @@ export class Tarea {
     #id: string;
     #nombre: string;
     #descripcion: string | null;
-    #estado: string;
-    #dificultad: number;
+    #estado: EstadoTarea;
+    #dificultad: DificultadTarea;
     #creacion: Date;
     #ultimaModificacion: Date;
     #vencimiento: Date | null;
@@ -21,15 +30,15 @@ export class Tarea {
     * @param {string} id - Identificador único de la tarea
     * @param {string} nombre - Nombre de la tarea
     * @param {string | null} descripcion - Descripción de la tarea
-    * @param {string} estado - Estado de la tarea (Pendiente, En curso, Terminada, Cancelada)
-    * @param {number} dificultad - Dificultad de la tarea (1, 2, 3)
+    * @param {EstadoTarea} estado - Estado de la tarea (Pendiente, En curso, Terminada, Cancelada)
+    * @param {DificultadTarea} dificultad - Dificultad de la tarea (1, 2, 3)
     * @param {Date} creacion - Fecha de creación de la tarea
     * @param {Date} ultimaModificacion - Fecha de la última modificación de la tarea
     * @param {Date | null} vencimiento - Fecha de vencimiento de la tarea
     */
 
-    constructor(id: string, nombre: string, descripcion: string | null, estado: string,
-        dificultad: number,creacion: Date, ultimaModificacion: Date,vencimiento: Date | null) {
+    constructor(id: string, nombre: string,descripcion: string | null,estado: EstadoTarea,
+    dificultad: DificultadTarea,creacion: Date,ultimaModificacion: Date,vencimiento: Date | null) {
         this.#id = id;
         this.#nombre = nombre;
         this.#descripcion = descripcion;
@@ -129,10 +138,10 @@ export class Tarea {
     * EDITAR ESTADO:
     * Permite editar el estado de la tarea 
     * y verifica que el estado sea válido.
-    * @param {string} nuevoEstado - Nuevo estado de la tarea (Pendiente, En curso, Terminada, Cancelada)
+    * @param {EstadoTarea} nuevoEstado - Nuevo estado de la tarea (Pendiente, En curso, Terminada, Cancelada)
     * @returns {boolean} - Retorna true si el estado fue editado correctamente, false en caso contrario
     */
-    EditarEstado(nuevoEstado: string): boolean {
+    EditarEstado(nuevoEstado: EstadoTarea): boolean {
         if (
             nuevoEstado !== "Pendiente" &&
             nuevoEstado !== "En curso" &&
@@ -153,10 +162,10 @@ export class Tarea {
     * EDITAR DIFICULTAD:
     * Permite editar la dificultad de la tarea 
     * y verifica que la dificultad sea válida.
-    * @param {number} nuevaDificultad - Nueva dificultad de la tarea (1, 2, o 3)
+    * @param {DificultadTarea} nuevaDificultad - Nueva dificultad de la tarea (1, 2, o 3)
     * @returns {boolean} - Retorna true si la dificultad fue editada correctamente, false en caso contrario
     */
-    EditarDificultad(nuevaDificultad: number): boolean {
+    EditarDificultad(nuevaDificultad: DificultadTarea): boolean {
 
         if (nuevaDificultad !== 1 && nuevaDificultad !== 2 && nuevaDificultad !== 3){
             return false;
