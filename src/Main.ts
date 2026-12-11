@@ -1,8 +1,8 @@
-
 import rl from "readline-sync";
 import { Tarea } from "./models/Tarea.js";
 import { CrearTarea } from "./ui/CrearTarea.js";
-import { MostrarTareas, BuscarTarea, OrdenarTareas, OrdenarPorCreacion } from "./services/FuncionesTareas.js";
+import { OrdenarPorCreacion } from "./services/Ftareas/Ordenamiento.js";
+import { MostrarTareas,BuscarTarea, OrdenarTareas,} from "./services/Ftareas/VistasTareas.js";
 import { CargarTareas, GuardarTareas } from "./services/Persistencia.js";
 import { MenuConsultas } from "./services/Consultas.js";
 import { EliminarTarea } from "./ui/Eliminar.js";
@@ -117,7 +117,6 @@ while (opcion !== "0") {
         // ELIMINAR TAREA
         case "6": {
 
-            const cantidadAnterior = tareas.length;
             tareas = EliminarTarea(tareas);
             console.log(`Tarea eliminada. Cantidad de tareas: ${tareas.length}`);
             break;

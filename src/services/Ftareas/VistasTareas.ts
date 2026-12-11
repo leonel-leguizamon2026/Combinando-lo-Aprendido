@@ -1,127 +1,17 @@
 
-
-import rl from "readline-sync";
-import { Tarea } from "../models/Tarea.js";
-import { LeerIndiceLista,ParsearFechaDDMMAAAA,EsOpcionValida } from "./Validaciones.js";
-
-                /*
-                * FUNCIONES PURAS
-                */
-
-/**                 
-* FILTRAR POR ESTADO
-* @param {Tarea[]} tareas - Array de tareas a filtrar
-* @param {string} estado - Estado por el cual filtrar las tareas
-* @returns {Tarea[]} - Array de tareas filtradas por el estado especificado
-*/
-
-export function FiltrarPorEstado(tareas: Tarea[], estado: string): Tarea[] {
-    return estado === "Todas" ? [...tareas] : tareas.filter(tarea => tarea.estado === estado);
-}
-
-/** 
-* BUSCAR COINCIDENCIAS EN EL NOMBRE:
-* Recibe un array de tareas y un texto de búsqueda,
-* y devuelve un nuevo array con las tareas cuyo nombre contiene el texto de búsqueda 
-* @param {Tarea[]} tareas - Array de tareas a buscar
-* @param {string} busqueda - Texto a buscar en el nombre de las tareas
-* @returns {Tarea[]} - Array de tareas que contienen el texto de búsqueda en su nombre
-*/
-export function BuscarCoincidencias(tareas: Tarea[], busqueda: string): Tarea[] {
-    const texto = busqueda.trim().toLowerCase();
-
-    if (texto === "") {
-        return [];
-    }
-
-    return tareas.filter(tarea =>
-        tarea.nombre.toLowerCase().includes(texto)
-    );
-}
-/** 
-* ORDENAR POR NOMBRE:
-* Recibe un array de tareas y lo devuelve ordenado por nombre
-* @param {Tarea[]} tareas - Array de tareas a ordenar
-* @returns {Tarea[]} - Array de tareas ordenadas por nombre
-*/
-
-export function OrdenarPorNombre(tareas: Tarea[]): Tarea[] {
-    return [...tareas].sort((a, b) =>
-        a.nombre.localeCompare(b.nombre)
-    );
-}
-
-/** 
-* ORDENAR POR VENCIMIENTO:
-* Recibe un array de tareas y lo devuelve ordenado por fecha de vencimiento
-* @param {Tarea[]} tareas - Array de tareas a ordenar
-* @returns {Tarea[]} - Array de tareas ordenadas por fecha de vencimiento
-*/
-export function OrdenarPorVencimiento(tareas: Tarea[]): Tarea[] {
-    return [...tareas].sort((a, b) => {
-        const fechaA = a.vencimiento;
-        const fechaB = b.vencimiento;
-
-        if (fechaA === null && fechaB === null) return 0;
-        if (fechaA === null) return 1;
-        if (fechaB === null) return -1;
-
-        return fechaA.getTime() - fechaB.getTime();
-    });
-}
-
-/** 
-* ORDENAR POR FECHA DE CREACION:
-* Recibe un array de tareas y lo devuelve ordenado por fecha de creacion
-* @param {Tarea[]} tareas - Array de tareas a ordenar
-* @returns {Tarea[]} - Array de tareas ordenadas por fecha de creacion
-*/
-export function OrdenarPorCreacion(tareas: Tarea[]): Tarea[] {
-    return [...tareas].sort((a, b) => a.creacion.getTime() - b.creacion.getTime());
-}
-
-/** 
-* ORDENAR POR DIFICULTAD:
-* Recibe un array de tareas y lo devuelve ordenado por dificultad
-* @param {Tarea[]} tareas - Array de tareas a ordenar
-* @returns {Tarea[]} - Array de tareas ordenadas por dificultad
-*/
-
-export function OrdenarPorDificultad(tareas: Tarea[]): Tarea[] {
-    return [...tareas].sort((a, b) => a.dificultad - b.dificultad);
-}
-
-/** 
-* FUNCION DEL MENU:
-* Despliega un menu el cual permite ordenar las tareas
-* segun el criterio seleccionado por el usuario
-* @param {Tarea[]} tareas - Array de tareas a ordenar
-* @param {string} criterio - Criterio de ordenamiento seleccionado por el usuario
-* @returns {Tarea[]} - Array de tareas ordenadas segun el criterio especificado
-*/
-export function OrdenarPorCriterio(tareas: Tarea[], criterio: string): Tarea[] {
-    switch (criterio) {
-        case "1":
-            return OrdenarPorNombre(tareas);
-
-        case "2":
-            return OrdenarPorVencimiento(tareas);
-
-        case "3":
-            return OrdenarPorCreacion(tareas);
-
-        case "4":
-            return OrdenarPorDificultad(tareas);
-
-        default:
-            return [...tareas];
-    }
-}
-
-
-                /*
+import rl from "readline-sync";     
+import { Tarea } from "../../models/Tarea";             
+import { FiltrarPorEstado, BuscarCoincidencias } from "./FiltrosYbusquedas.js";
+import { OrdenarPorCriterio } from "./Ordenamiento.js";
+import {LeerIndiceLista,ParsearFechaDDMMAAAA,EsOpcionValida,} from "../Validaciones.js";
+ 
+               
+               
+               /*
                 * FUNCIONES IMPURAS
                 */
+
+
 
 /** 
 * MUESTRAR LOS DETALLES DE UNA TAREA:
