@@ -1,5 +1,6 @@
 
 import rl from "readline-sync";
+import { LeerIndiceLista } from "../services/Validaciones.js";
 import { Tarea } from "../models/Tarea.js";
 
              /*
@@ -179,32 +180,20 @@ export function MostrarConsulta(tareas: Tarea[]): void {
  * @returns {Tarea | null} Tarea seleccionada o null
  */
 function SeleccionarTarea(tareas: Tarea[]): Tarea | null {
+  if (tareas.length === 0) {
+    console.log("NO HAY TAREAS.");
+    return null;
+  }
 
-    if (tareas.length === 0) {
-        console.log("NO HAY TAREAS.");
-        return null;
-    }
+  tareas.forEach((tarea, indice) => {console.log(`[${indice + 1}] ${tarea.nombre}`);});
+  console.log("[0] Volver");
 
-    tareas.forEach((tarea, indice) => {
-        console.log(`[${indice + 1}] ${tarea.nombre}`);
-    });
+  const indice = LeerIndiceLista(tareas.length, "Seleccione una tarea: ");
+  if (indice === null) {
+    return null;
+  }
 
-    console.log("[0] Volver");
-
-    const opcion = rl.question("Seleccione una tarea: ");
-
-    if (opcion.trim() === "0") {
-        return null;
-    }
-
-    const indice = Number(opcion);
-
-    if (!Number.isInteger(indice) || indice < 1 || indice > tareas.length) {
-        console.log("Opcion invalida.");
-        return null;
-    }
-
-    return tareas[indice - 1];
+  return tareas[indice];
 }
 
 /**

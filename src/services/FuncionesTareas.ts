@@ -2,6 +2,7 @@
 
 import rl from "readline-sync";
 import { Tarea } from "../models/Tarea.js";
+import { LeerIndiceLista,ParsearFechaDDMMAAAA,EsOpcionValida } from "./Validaciones.js";
 
                 /*
                 * FUNCIONES PURAS
@@ -172,27 +173,19 @@ export function BuscarTarea(tareas: Tarea[]): void {
         return;
     }
 
-    console.log("RESULTADOS DE LA BUSQUEDA:");
+   console.log("RESULTADOS DE LA BUSQUEDA:");
+  coincidencias.forEach((tarea, indice) => {
+    console.log("TAREA [", indice + 1, "] ", tarea.nombre);
+  });
 
-    coincidencias.forEach((tarea, indice) => {
-        console.log("TAREA [", indice + 1, "] ", tarea.nombre);
-    });
+  const indice = LeerIndiceLista(coincidencias.length,
+  "Ingrese el numero para ver los detalles o 0 para volver: ");
+  if (indice === null) {
+    return;
+  }
 
-    const opcion = rl.question("Ingrese el numero para ver los detalles o 0 para volver:");
-    
-    //trim() elimina los espacios en blanco al inicio y al final
-    if (opcion.trim() === "0") {
-        return; }
-
-    const indice = Number(opcion);
-
-        //isInteger() verifica si el valor es un numero entero
-    if (!Number.isInteger(indice) ||indice < 1 || indice > coincidencias.length) {
-        console.log("Valor invalido.");
-        return;
-    }
-    // muestra los detalles de la tarea seleccionada
-    MostrarDetalles(coincidencias[indice - 1]);
+  // Muestra los detalles de la tarea seleccionada
+  MostrarDetalles(coincidencias[indice]);
 }
 
 /** 
@@ -215,22 +208,16 @@ export function MostrarTareas(tareas: Tarea[], estado: string): void {
         return; }
 
     tareasMostrar.forEach((tarea, indice) => {
-        console.log("TAREA [", indice + 1, "] ", tarea.nombre);
-    });
+    console.log("TAREA [", indice + 1, "] ", tarea.nombre);
+  });
 
-    const opcion = rl.question("Ingrese el numero para ver los detalles o 0 para volver: ");
+  const indice = LeerIndiceLista(tareasMostrar.length,
+ "Ingrese el numero para ver los detalles o 0 para volver: ");
+  if (indice === null) {
+    return;
+  }
 
-    if (opcion.trim() === "0") {
-        return; }
-
-    const indice = Number(opcion);
-
-
-    if (!Number.isInteger(indice) || indice < 1 || indice > tareasMostrar.length) {
-        console.log("Valor invalido.");
-        return; }
-
-    MostrarDetalles(tareasMostrar[indice - 1]);
+  MostrarDetalles(tareasMostrar[indice]);
 }
 
 /**
@@ -325,44 +312,25 @@ export function EditarTarea(tarea: Tarea): void {
         }
     }
 
-    // VENCIMIENTO
-    console.log("Ingrese la nueva fecha de vencimiento (DD/MM/AAAA).");
-    console.log("ENTER para mantener la fecha actual.");
-    console.log("Ingrese un espacio para borrar el vencimiento.");
-
-    const fechaIngresada = rl.question("Fecha: ");
-
-    if (fechaIngresada !== "") {
-        if (fechaIngresada.trim() === "") {
-            tarea.EditarVencimiento(null);
-            console.log("Vencimiento eliminado.");
-        } else {
-            const partes = fechaIngresada.trim().match(
-                /^(\d{2})\/(\d{2})\/(\d{4})$/
-            );
-
-            if (partes) {
-                const dia = Number(partes[1]);
-                const mes = Number(partes[2]);
-                const anio = Number(partes[3]);
-
-                const fecha = new Date(anio, mes - 1, dia);
-
-                if (
-                    fecha.getFullYear() === anio &&
-                    fecha.getMonth() === mes - 1 &&
-                    fecha.getDate() === dia
-                ) {
-                    tarea.EditarVencimiento(fecha);
-                    console.log("Vencimiento actualizado correctamente.");
-                } else {
-                    console.log("Fecha invalida.");
-                }
-            } else {
-                console.log("Formato invalido. Utilice DD/MM/AAAA.");
-            }
-        }
+   // VENCIMIENTO
+  console.log("Ingrese la nueva fecha de vencimiento (DD/MM/AAAA).");
+  console.log("ENTER para mantener la fecha actual.");
+  console.log("Ingrese un espacio para borrar el vencimiento.");
+  const fechaIngresada = rl.question("Fecha: ");
+  if (fechaIngresada !== "") {
+    if (fechaIngresada.trim() === "") {
+      tarea.EditarVencimiento(null);
+      console.log("Vencimiento eliminado.");
+    } else {
+      const fechaParseada = ParsearFechaDDMMAAAA(fechaIngresada);
+      if (fechaParseada !== null) {
+        tarea.EditarVencimiento(fechaParseada);
+        console.log("Vencimiento actualizado correctamente.");
+      } else {
+        console.log("Fecha invalida o formato incorrecto. Utilice DD/MM/AAAA.");
+      }
     }
+  }
 
     console.log("Edicion finalizada.");
 }
@@ -382,12 +350,10 @@ export function OrdenarTareas(tareas: Tarea[]): Tarea[] {
     console.log("3. Por fecha de creacion");
     console.log("4. Por dificultad");
 
-    const opcion = rl.question("Seleccione un criterio: ");
-
-    if (!["1", "2", "3", "4"].includes(opcion)) {
-        console.log("Opcion invalida.");
-        return [...tareas];
-    }
-
-    return OrdenarPorCriterio(tareas, opcion);
+   const opcion = rl.question("Seleccione un criterio: ");
+   if (!EsOpcionValida(opcion, ["1", "2", "3", "4"])) {
+    console.log("Opcion invalida.");
+    return [...tareas];
+   }
+  return OrdenarPorCriterio(tareas, opcion);
 }

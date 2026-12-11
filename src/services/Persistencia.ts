@@ -18,11 +18,12 @@ interface TareaJSON {
 }
 
 /** 
-* GUARDA LAS TAREAS EN EL ARCHIVO JSON
+* GUARDAR LAS TAREAS EN EL ARCHIVO JSON:
+* Guarda un array de tareas en un archivo JSON.
 * @param {Tarea[]} tareas - Array de tareas a guardar
 * @returns {void} - No retorna nada, solo guarda las tareas en el archivo
 */
-
+    
 export function GuardarTareas(tareas: Tarea[]): void {
 
     // Se convierten las tareas en objetos compatibles con JSON
@@ -44,7 +45,12 @@ export function GuardarTareas(tareas: Tarea[]): void {
     writeFileSync(rutaArchivo, contenido, "utf-8");
 }
 
-// CARGA LAS TAREAS DESDE EL ARCHIVO JSON
+
+/**
+ * CARGA LAS TAREAS DESDE EL ARCHIVO JSON
+ * @returns {Tarea[]} Array de tareas cargadas desde el archivo tasks.json
+ * @throws {Error} Si el archivo no contiene una lista válida de tareas
+ */
 export function CargarTareas(): Tarea[] {
 
     // Si el archivo no existe, se crea uno vacío

@@ -2,6 +2,7 @@
 import rl from "readline-sync";
 import { randomUUID } from "node:crypto";
 import { Tarea } from "../models/Tarea.js";
+import { ParsearFechaDDMMAAAA } from "../services/Validaciones.js";
 
 /**
  * CREAR TAREA:
@@ -58,47 +59,26 @@ const descripcion = descripcionIngresada === "" ? null : descripcionIngresada;
 
     dificultad = Number(opcionDificultad);
 
-    // VENCIMIENTO
-    console.log("Ingrese la fecha de vencimiento (DD/MM/AAAA).");
-    console.log("Presione ENTER si no desea establecer un vencimiento.");
+   // VENCIMIENTO
+  console.log("Ingrese la fecha de vencimiento (DD/MM/AAAA).");
+  console.log("Presione ENTER si no desea establecer un vencimiento.");
+  let vencimiento: Date | null = null;
+  let fechaValida = false;
 
-    let vencimiento: Date | null = null;
-    let fechaValida = false;
-
-    while (!fechaValida) {
-
-        const fechaIngresada = rl.question("Fecha: ").trim();
-
-        if (fechaIngresada === "") {
-
-            fechaValida = true;
-
-        } else {
-
-            const partes = fechaIngresada.match(
-                /^(\d{2})\/(\d{2})\/(\d{4})$/);
-            //match devuelve un array con las partes de la fecha si coincide con el formato, o null si no coincide
-            if (partes) {
-
-                const dia = Number(partes[1]);
-                const mes = Number(partes[2]);
-                const anio = Number(partes[3]);
-
-                const fecha = new Date(anio, mes - 1, dia);
-
-                if (fecha.getFullYear() === anio && fecha.getMonth() === mes - 1 && fecha.getDate() === dia) 
-                    {
-                    vencimiento = fecha;
-                    fechaValida = true;
-                }
-            }
-
-            if (!fechaValida) {
-                console.log("Fecha invalida. Utilice  el formato DD/MM/AAAA.");
-            }
-        }
+  while (!fechaValida) {
+    const fechaIngresada = rl.question("Fecha: ").trim();
+    if (fechaIngresada === "") {
+      fechaValida = true;
+    } else {
+      const fechaParseada = ParsearFechaDDMMAAAA(fechaIngresada);
+      if (fechaParseada !== null) {
+        vencimiento = fechaParseada;
+        fechaValida = true;
+      } else {
+        console.log("Fecha invalida. Utilice el formato DD/MM/AAAA.");
+      }
     }
-
+  }
     // IDENTIFICADOR Y FECHAS
     const id = randomUUID();
     const ahora = new Date();
