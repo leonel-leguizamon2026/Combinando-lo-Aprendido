@@ -47,7 +47,8 @@ export function GuardarTareas(tareas: Tarea[]): void {
 
 
 /**
- * CARGA LAS TAREAS DESDE EL ARCHIVO JSON
+ * CARGA LAS TAREAS DESDE EL ARCHIVO JSON:
+ * Lee un archivo JSON y devuelve un array de tareas.
  * @returns {Tarea[]} Array de tareas cargadas desde el archivo tasks.json
  * @throws {Error} Si el archivo no contiene una lista válida de tareas
  */
