@@ -1,6 +1,6 @@
 
 import rl from "readline-sync";     
-import { Tarea } from "../../models/Tarea";             
+import { Tarea } from "../../models/Tarea.js";             
 import { FiltrarPorEstado, BuscarCoincidencias } from "./FiltrosYbusquedas.js";
 import { OrdenarPorCriterio } from "./Ordenamiento.js";
 import {LeerIndiceLista,ParsearFechaDDMMAAAA,EsOpcionValida,} from "../Validaciones.js";

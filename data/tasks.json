@@ -1,15 +1,5 @@
 [
     {
-        "id": "ed20284d-243f-4366-8cbc-955ac5f08960",
-        "nombre": "Aplicando lo Aprendido 1",
-        "descripcion": "Aprender a usar Javascript y hacer la lista de tareas",
-        "estado": "Pendiente",
-        "dificultad": 1,
-        "creacion": "2026-12-08T01:17:53.032Z",
-        "ultimaModificacion": "2026-12-08T01:17:53.032Z",
-        "vencimiento": "2026-12-09T03:00:00.000Z"
-    },
-    {
         "id": "6fe17904-dcbe-4290-9766-9ba1864b17c8",
         "nombre": "Aplicando lo Aprendido 2",
         "descripcion": "Aprender a usar typescript",
@@ -58,5 +48,15 @@
         "creacion": "2026-12-08T01:24:58.016Z",
         "ultimaModificacion": "2026-12-08T01:24:58.016Z",
         "vencimiento": "2026-12-08T03:00:00.000Z"
+    },
+    {
+        "id": "4adc82b9-cfde-4aa8-a08d-d7269d52c468",
+        "nombre": "Aplicando lo aprendido 1",
+        "descripcion": "Aprender a usar Javascript",
+        "estado": "Pendiente",
+        "dificultad": 1,
+        "creacion": "2026-12-11T04:39:32.921Z",
+        "ultimaModificacion": "2026-12-11T04:39:32.921Z",
+        "vencimiento": "2026-12-14T03:00:00.000Z"
     }
 ]
