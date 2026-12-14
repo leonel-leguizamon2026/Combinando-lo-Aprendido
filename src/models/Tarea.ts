@@ -37,7 +37,7 @@ export class Tarea {
     * @param {Date | null} vencimiento - Fecha de vencimiento de la tarea
     */
 
-    constructor(id: string, nombre: string,descripcion: string | null,estado: EstadoTarea,
+    constructor(id: string, nombre: string, descripcion: string | null,estado: EstadoTarea,
     dificultad: DificultadTarea,creacion: Date,ultimaModificacion: Date,vencimiento: Date | null) {
         this.#id = id;
         this.#nombre = nombre;
@@ -142,12 +142,8 @@ export class Tarea {
     * @returns {boolean} - Retorna true si el estado fue editado correctamente, false en caso contrario
     */
     EditarEstado(nuevoEstado: EstadoTarea): boolean {
-        if (
-            nuevoEstado !== "Pendiente" &&
-            nuevoEstado !== "En curso" &&
-            nuevoEstado !== "Terminada" &&
-            nuevoEstado !== "Cancelada"
-        ) {
+        if (nuevoEstado !== "Pendiente" && nuevoEstado !== "En curso" && nuevoEstado !== "Terminada" &&
+            nuevoEstado !== "Cancelada") {
             return false;
         }
 
