@@ -1,13 +1,12 @@
 
 import rl from "readline-sync";
 import { randomUUID } from "node:crypto";
-import { Tarea } from "../models/Tarea.js";
+import {Tarea, EstadoTarea, DificultadTarea} from "../models/Tarea.js";
 import { ParsearFechaDDMMAAAA } from "../services/Validaciones.js";
 
 /**
  * CREAR TAREA:
  * Solicita los datos necesarios y crea una nueva tarea.
- * @param {void}
  * @returns {Tarea} Una nueva instancia de Tarea.
  */
 export function CrearTarea(): Tarea { 
@@ -38,7 +37,7 @@ export function CrearTarea(): Tarea {
 const descripcion = descripcionIngresada === "" ? null : descripcionIngresada;
 
     // ESTADO 
-    const estado = "Pendiente";
+    const estado: EstadoTarea = "Pendiente";
 
     // DIFICULTAD
     console.log("Seleccione la dificultad:");
@@ -46,7 +45,6 @@ const descripcion = descripcionIngresada === "" ? null : descripcionIngresada;
     console.log("2. Media (**)");
     console.log("3. Dificil (***)");
 
-    let dificultad = 0;
     let opcionDificultad = "";
 
     while (opcionDificultad !== "1" && opcionDificultad !== "2" && opcionDificultad !== "3") {
@@ -57,7 +55,8 @@ const descripcion = descripcionIngresada === "" ? null : descripcionIngresada;
     }
     }
 
-    dificultad = Number(opcionDificultad);
+    const dificultadSeleccionada = Number(opcionDificultad);
+    const dificultad = dificultadSeleccionada as DificultadTarea;
 
    // VENCIMIENTO
   console.log("Ingrese la fecha de vencimiento (DD/MM/AAAA).");

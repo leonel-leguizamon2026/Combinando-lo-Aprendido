@@ -1,11 +1,10 @@
-
-import rl from "readline-sync";     
-import { Tarea } from "../../models/Tarea.js";             
-import { FiltrarPorEstado, BuscarCoincidencias } from "./FiltrosYbusquedas.js";
+import rl from "readline-sync";
+import { Tarea } from "../../models/Tarea.js";
+import { FiltrarPorEstado } from "./FiltrosYbusquedas.js";
 import { OrdenarPorCriterio } from "./Ordenamiento.js";
-import {LeerIndiceLista,ParsearFechaDDMMAAAA,EsOpcionValida,} from "../Validaciones.js";
- import { EditarTarea } from "./EditarTarea.js";
-               
+import {LeerIndiceLista,EsOpcionValida} from "../Validaciones.js";
+import { EditarTarea } from "./EditarTarea.js";
+import { BuscarYOrdenarCoincidencias } from "../ProcesamientoTareas.js";
                
                /*
                 * FUNCIONES IMPURAS
@@ -56,7 +55,7 @@ export function BuscarTarea(tareas: Tarea[]): void {
     const busqueda = rl.question("Ingrese el titulo de una tarea para buscarla: ");
      
     //funcion pura que devuelve un array con las coincidencias
-    const coincidencias = BuscarCoincidencias(tareas, busqueda);
+    const coincidencias = BuscarYOrdenarCoincidencias(tareas, busqueda);
 
     if (coincidencias.length === 0) {
         console.log("No hay tareas relacionadas con la busqueda.");
@@ -112,11 +111,10 @@ export function MostrarTareas(tareas: Tarea[], estado: string): void {
 
 
 /**
- * MENU PARA SELECCIONAR EL ORDENAMIENTO DE TAREAS
+ * MENU PARA SELECCIONAR EL ORDENAMIENTO DE TAREAS:
  * Solicita un criterio de ordenamiento y devuelve las tareas ordenadas.
  * @param {Tarea[]} tareas - Array de tareas a ordenar
- * @param {Tarea[]} tareas - Array de tareas a ordenar
- * @returns {Tarea[]} - Array de tareas ordenadas
+ * @returns {Tarea[]} Array de tareas ordenadas
  */
 
 export function OrdenarTareas(tareas: Tarea[]): Tarea[] {

@@ -1,12 +1,11 @@
 import rl from "readline-sync";
 import { Tarea } from "./models/Tarea.js";
 import { CrearTarea } from "./ui/CrearTarea.js";
-import { OrdenarPorCreacion } from "./services/Ftareas/Ordenamiento.js";
 import { MostrarTareas,BuscarTarea, OrdenarTareas,} from "./services/Ftareas/VistasTareas.js";
 import { CargarTareas, GuardarTareas } from "./services/Persistencia.js";
 import { MenuConsultas } from "./services/Consultas.js";
 import { EliminarTarea } from "./ui/Eliminar.js";
-
+import { FiltrarYOrdenarTareas } from "./services/ProcesamientoTareas.js";
 // CARGAR LAS TAREAS GUARDADAS
 let tareas: Tarea[] = CargarTareas();
 
@@ -31,55 +30,59 @@ while (opcion !== "0") {
     switch (opcion) {
 
         // VER TAREAS
-        case "1": {
-            console.log("              ");
-            console.log("VER MIS TAREAS");
-            console.log("1. Todas");
-            console.log("2. Pendientes");
-            console.log("3. En curso");
-            console.log("4. Terminadas");
-            console.log("5. Canceladas");
-            console.log("0. Volver");
-             console.log("              ");
-            const opcionEstado = rl.question("Seleccione una opcion: ");
+case "1": {
+    console.log(" ");
+    console.log("VER MIS TAREAS");
+    console.log("1. Todas");
+    console.log("2. Pendientes");
+    console.log("3. En curso");
+    console.log("4. Terminadas");
+    console.log("5. Canceladas");
+    console.log("0. Volver");
+    console.log(" ");
 
-            let estado = "";
-            switch (opcionEstado) {
-                case "1":
-                    estado = "Todas";
-                    break;
+    const opcionEstado = rl.question("Seleccione una opcion: ");
 
-                case "2":
-                    estado = "Pendiente";
-                    break;
+    let estado = "";
 
-                case "3":
-                    estado = "En curso";
-                    break;
-
-                case "4":
-                    estado = "Terminada";
-                    break;
-
-                case "5":
-                    estado = "Cancelada";
-                    break;
-                case "0":
-                    break;
-
-                default:
-                    console.log("Opcion invalida.");
-            }
-
-            if (estado !== "") {
-                // Se muestran las tareas ordenadas por fecha de creacion
-                const tareasOrdenadas = OrdenarPorCreacion(tareas);
-
-                MostrarTareas(tareasOrdenadas, estado);
-                console.log("              ");
-            }
+    switch (opcionEstado) {
+        case "1":
+            estado = "Todas";
             break;
-        }
+
+        case "2":
+            estado = "Pendiente";
+            break;
+
+        case "3":
+            estado = "En curso";
+            break;
+
+        case "4":
+            estado = "Terminada";
+            break;
+
+        case "5":
+            estado = "Cancelada";
+            break;
+
+        case "0":
+            break;
+
+        default:
+            console.log("Opcion invalida.");
+    }
+
+    if (estado !== "") {
+        // Se filtran y ordenan las tareas por fecha de creacion
+        const tareasProcesadas = FiltrarYOrdenarTareas(tareas, estado,"3");
+
+        MostrarTareas(tareasProcesadas, "Todas");
+        console.log(" ");
+    }
+
+    break;
+}
 
         // BUSCAR TAREA
         case "2":{

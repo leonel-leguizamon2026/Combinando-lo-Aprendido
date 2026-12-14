@@ -1,6 +1,6 @@
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { Tarea } from "../models/Tarea.js";
+import {Tarea,EstadoTarea,DificultadTarea} from "../models/Tarea.js";
 
 // RUTA DEL ARCHIVO JSON
 const rutaArchivo = "./data/tasks.json";
@@ -10,8 +10,8 @@ interface TareaJSON {
     id: string;
     nombre: string;
     descripcion: string | null;
-    estado: string;
-    dificultad: number;
+    estado: EstadoTarea;
+    dificultad: DificultadTarea;
     creacion: string;
     ultimaModificacion: string;
     vencimiento: string | null;

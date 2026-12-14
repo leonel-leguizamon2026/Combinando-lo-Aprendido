@@ -1,5 +1,5 @@
 import rl from "readline-sync";
-import { Tarea } from "../../models/Tarea.js";
+import {Tarea,EstadoTarea,DificultadTarea} from "../../models/Tarea.js";
 import {ParsearFechaDDMMAAAA} from "../Validaciones.js";
 
 
@@ -51,7 +51,7 @@ export function EditarTarea(tarea: Tarea): void {
     const opcionEstado = rl.question("Opcion: ");
 
     if (opcionEstado !== "") {
-        let nuevoEstado = "";
+        let nuevoEstado: EstadoTarea | "" = "";
 
         switch (opcionEstado) {
             case "1":
@@ -86,7 +86,7 @@ export function EditarTarea(tarea: Tarea): void {
     const opcionDificultad = rl.question("Opcion: ");
 
     if (opcionDificultad !== "") {
-        const nuevaDificultad = Number(opcionDificultad);
+        const nuevaDificultad = Number(opcionDificultad) as DificultadTarea;
 
         if (tarea.EditarDificultad(nuevaDificultad)) {
             console.log("Dificultad actualizada correctamente.");

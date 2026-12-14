@@ -64,11 +64,11 @@ export class Tarea {
         return this.#descripcion;
     }
 
-    get estado(): string {
+    get estado(): EstadoTarea {
         return this.#estado;
     }
 
-    get dificultad(): number {
+    get dificultad(): DificultadTarea {
         return this.#dificultad;
     }
 
