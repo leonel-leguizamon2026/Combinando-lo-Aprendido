@@ -3,11 +3,11 @@
         "id": "6fe17904-dcbe-4290-9766-9ba1864b17c8",
         "nombre": "Aplicando lo Aprendido 2",
         "descripcion": "Aprender a usar typescript",
-        "estado": "Pendiente",
-        "dificultad": 1,
+        "estado": "Terminada",
+        "dificultad": 3,
         "creacion": "2026-12-08T01:19:10.105Z",
-        "ultimaModificacion": "2026-12-08T01:19:10.105Z",
-        "vencimiento": "2026-12-12T03:00:00.000Z"
+        "ultimaModificacion": "2026-12-15T00:09:14.141Z",
+        "vencimiento": "2026-12-16T03:00:00.000Z"
     },
     {
         "id": "16b8c809-e531-4003-8785-1ea1425ae950",

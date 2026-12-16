@@ -9,9 +9,7 @@ import { Tarea } from "../../models/Tarea.js";
 */
 
 export function OrdenarPorNombre(tareas: Tarea[]): Tarea[] {
-    return [...tareas].sort((a, b) =>
-        a.nombre.localeCompare(b.nombre)
-    );
+    return [...tareas].sort((a, b) => a.nombre.localeCompare(b.nombre));
 }
 
 /** 

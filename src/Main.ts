@@ -1,7 +1,7 @@
 import rl from "readline-sync";
 import { Tarea } from "./models/Tarea.js";
 import { CrearTarea } from "./ui/CrearTarea.js";
-import { MostrarTareas,BuscarTarea, OrdenarTareas,} from "./services/Ftareas/VistasTareas.js";
+import { MostrarTareas,BuscarTarea, OrdenarTareas,} from "./ui/VistasTareas.js";
 import { CargarTareas, GuardarTareas } from "./services/Persistencia.js";
 import { MenuConsultas } from "./services/Consultas.js";
 import { EliminarTarea } from "./ui/Eliminar.js";
@@ -15,7 +15,7 @@ let tareas: Tarea[] = CargarTareas();
 let opcion = "";
 
 while (opcion !== "0") {
-    console.log("      MENU PRINCIPAL");
+    console.log("          MENU PRINCIPAL");
     console.log("1. Ver mis tareas");
     console.log("2. Buscar una tarea");
     console.log("3. Agregar una tarea");

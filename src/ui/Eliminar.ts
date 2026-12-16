@@ -14,7 +14,7 @@ export function EliminarTarea(tareas: Tarea[]): Tarea[] {
     return tareas;
   }
 
-  console.log("========== ELIMINAR TAREA ==========");
+  console.log("---------ELIMINAR TAREA ---------");
   // Se muestran las tareas disponibles
   tareas.forEach((tarea, indice) => { console.log(`[${indice + 1}] ${tarea.nombre} - ID: ${tarea.id}`)});
   console.log("[0] Volver");

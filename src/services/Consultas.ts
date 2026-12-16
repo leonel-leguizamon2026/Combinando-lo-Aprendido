@@ -210,7 +210,7 @@ export function MenuConsultas(tareas: Tarea[]): void {
 
     while (opcion !== "0") {
 
-        console.log("========== CONSULTAS ==========");
+        console.log("-------- CONSULTAS --------");
         console.log("1. Ver estadisticas");
         console.log("2. Ver tareas de alta prioridad");
         console.log("3. Buscar tareas relacionadas");

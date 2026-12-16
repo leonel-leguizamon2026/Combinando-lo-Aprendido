@@ -1,7 +1,7 @@
 
 import { Tarea } from "../models/Tarea.js";
-import { FiltrarPorEstado, BuscarCoincidencias } from "./Ftareas/FiltrosYbusquedas.js";
-import { OrdenarPorCriterio, OrdenarPorNombre } from "./Ftareas/Ordenamiento.js";
+import { FiltrarPorEstado, BuscarCoincidencias } from "./tareas/FiltrosYbusquedas.js";
+import { OrdenarPorCriterio, OrdenarPorNombre } from "./tareas/Ordenamiento.js";
 
 /**
  * FILTRAR Y ORDENAR TAREAS:

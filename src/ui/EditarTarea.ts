@@ -1,6 +1,6 @@
 import rl from "readline-sync";
-import {Tarea,EstadoTarea,DificultadTarea} from "../../models/Tarea.js";
-import {ParsearFechaDDMMAAAA} from "../Validaciones.js";
+import {Tarea,EstadoTarea,DificultadTarea} from "../models/Tarea.js";
+import {ParsearFechaDDMMAAAA} from "../services/Validaciones.js";
 
 
 /**

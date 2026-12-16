@@ -1,10 +1,10 @@
 import rl from "readline-sync";
-import { Tarea } from "../../models/Tarea.js";
-import { FiltrarPorEstado } from "./FiltrosYbusquedas.js";
-import { OrdenarPorCriterio } from "./Ordenamiento.js";
-import {LeerIndiceLista,EsOpcionValida} from "../Validaciones.js";
-import { EditarTarea } from "./EditarTarea.js";
-import { BuscarYOrdenarCoincidencias } from "../ProcesamientoTareas.js";
+import { Tarea } from "../models/Tarea.js";
+import { FiltrarPorEstado } from "../services/tareas/FiltrosYbusquedas.js";
+import { OrdenarPorCriterio } from "../services/tareas/Ordenamiento.js";
+import {LeerIndiceLista,EsOpcionValida} from "../services/Validaciones.js";
+import { EditarTarea } from "../ui/EditarTarea.js";
+import { BuscarYOrdenarCoincidencias } from "../services/ProcesamientoTareas.js";
                
                /*
                 * FUNCIONES IMPURAS

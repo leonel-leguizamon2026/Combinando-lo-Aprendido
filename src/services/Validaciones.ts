@@ -48,7 +48,7 @@ export function EsLongitudValida(valor: string, min: number, max: number): boole
  * Valida si una opción está incluida en una lista de opciones permitidas.
  * @param {string} opcion - Opción ingresada por el usuario.
  * @param {string[]} opcionesValidas - Valores permitidos.
- * @returns {boolean} `true` si la opción es válida, `false` si no lo es.
+ * @returns {boolean} true si la opción es válida, false si no lo es.
  */
 export function EsOpcionValida(opcion: string, opcionesValidas: string[]): boolean {
   return opcionesValidas.includes(opcion.trim());
